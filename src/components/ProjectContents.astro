@@ -1,5 +1,6 @@
 ---
 import type { ProjectEntry } from "../lib/content";
+import onorevolePreview from "../assets/OnorevoleScreenAnteprima.png";
 import ComicSquare from "./ComicSquare.astro";
 import type {
   CollectionEntry,
@@ -134,6 +135,16 @@ const localContents = entries.map(
   },
 );
 
+// La demo usa lo stesso cartiglio degli altri contenuti.
+if (projectId === "onorevole") {
+  localContents.push({
+    id: "onorevole-gioca", title: "Gioca", kind: "gioco",
+    isArtifact: true, isNote: false, translation: false, medium: undefined,
+    summary: undefined, stage: "growing", language: "it",
+    preview: onorevolePreview.src, previewRendering: "pixelated", wordPreview: undefined,
+    themeProjectId: projectId, href: "/giochi/onorevole/index.html", elsewhere: false, highlight: false, order: 0,
+  });
+}
 const elsewhereContents =
   externalContents.map(
     (content) => ({
@@ -219,7 +230,8 @@ const isScrollableGallery =
         >
           <a
             class="project-content-card__link"
-            href={withBase(content.href)}
+            href={content.href ? withBase(content.href) : undefined}
+            data-onorevole-demo={content.id === "onorevole-gioca" ? "" : undefined}
           >
             {presentation === "comic-gallery" && content.preview && <ComicSquare id={content.id} src={content.preview} />}
             <span
@@ -330,3 +342,7 @@ const isScrollableGallery =
     </p>
   ) : null
 }
+
+<script>
+  import "../lib/onorevole-demo";
+</script>

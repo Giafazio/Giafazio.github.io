@@ -408,7 +408,8 @@ for (const file of relativeHtmlPaths) {
   // Astro genera i propri canonical nei documenti di redirect.
   // Questi documenti non sono pagine da inserire nella sitemap.
   if (isRedirect) continue;
-  if (file === "404.html" || file.startsWith("previews/")) {
+  // Il documento Godot è incorporato in un iframe e non ha un canonical editoriale.
+  if (file === "giochi/onorevole/index.html" || file === "404.html" || file.startsWith("previews/")) {
     if (links.length) problems.add(file + " must not declare a canonical URL");
     continue;
   }

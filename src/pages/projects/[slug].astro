@@ -44,7 +44,7 @@ const ungrouped = mainEntries.filter((entry) => !entry.data.projects.find((relat
   <article data-project={project.data.id}>
     <ProjectHeader project={project} />
 
-      {project.data.id === "symphojingles" ? <MusicProjectContents projects={data.publicProjects} project={project} entries={contents} /> : project.data.id === "fumettonzi" ? <ComicGallery projects={data.publicProjects} entries={contents} initialDisplay="mixtape" /> : <div
+      {project.data.id === "onorevole" ? <div class="project-page-contents"><ProjectContents projects={data.publicProjects} entries={mainEntries} projectId={project.data.id} /></div> : project.data.id === "symphojingles" ? <MusicProjectContents projects={data.publicProjects} project={project} entries={contents} /> : project.data.id === "fumettonzi" ? <ComicGallery projects={data.publicProjects} entries={contents} initialDisplay="mixtape" /> : <div
         class={
           project.data.roadmap.length > 0 || sidebarEntries.length > 0
             ? "project-page-sections project-page-sections--with-growing"

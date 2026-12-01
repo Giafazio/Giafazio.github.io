@@ -566,3 +566,41 @@
   }
 }
 
+
+[data-project="onorevole"] {
+  --project-border: var(--frame-main);
+}
+@font-face {
+  font-family: "Bodoni Onorevole";
+  src: url("../assets/brand.woff2") format("woff2");
+}
+.project-title-button[data-project="onorevole"] {
+  --project-title-font: "Bodoni Onorevole", serif;
+}
+.project-title-button[data-project="onorevole"] .project-title-button__base {
+  inset: -18px;
+  background: center / cover no-repeat url("../assets/Pietrazzano-giorno.png");
+  animation: onorevole-panorama 8s linear infinite paused;
+}
+@keyframes onorevole-panorama {
+  from { transform: rotate(0turn) translateX(16px) rotate(0turn); }
+  to { transform: rotate(1turn) translateX(16px) rotate(-1turn); }
+}
+
+.onorevole-player {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: black;
+}
+.onorevole-player iframe {
+  width: min(100%, 56.25dvh);
+  height: 100%;
+  border: 0;
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  .onorevole-player iframe { width: 100%; }
+}
